@@ -93,6 +93,30 @@ var PARTNERS = [
 // HOSA team confirms it.
 var EVENTS = [
   {
+    id: "poster-making",
+    title: "Preparedness Awareness Poster Making",
+    date: null,
+    caption: "Students turned the 3 pillars into posters to share around campus, so preparedness reminders are everywhere people look.",
+    images: [
+      {
+        src: "images/events/poster-making-1.jpeg",
+        alt: "A collage of finished student posters covering the 3 pillars of preparedness, including Be 2 Weeks Ready, Know Your Neighbors, and Learn the Skills."
+      },
+      {
+        src: "images/events/poster-making-2.jpeg",
+        alt: "A HOSA member presents poster-making options on a classroom screen while students raise their hands to ask questions."
+      },
+      {
+        src: "images/events/poster-making-3.jpeg",
+        alt: "A HOSA member hands out candy to students as they work together on their preparedness posters."
+      },
+      {
+        src: "images/events/poster-making-4.jpeg",
+        alt: "A HOSA member checks in with a group of students drawing a \"Know Your Neighbors\" poster."
+      }
+    ]
+  },
+  {
     id: "emergency-training",
     title: "Emergency Training",
     date: null,
