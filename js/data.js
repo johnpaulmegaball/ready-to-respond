@@ -93,6 +93,38 @@ var PARTNERS = [
 // HOSA team confirms it.
 var EVENTS = [
   {
+    id: "middle-school-workshop",
+    title: "Middle School Emergency Preparedness Workshop",
+    date: null,
+    caption: "Middle school students learned how to be 2 weeks ready, why neighbors matter in a disaster and the basic skills to act when it counts. Students reviewed the importance of having a checklist.",
+    images: [
+      {
+        src: "images/events/middle-school-workshop-1.jpeg",
+        alt: "A TV screen displays a \"Ready to Respond — HOSA Community Awareness\" emergency preparedness poster, with a hand fanning out a stack of printed brochures in front of it."
+      },
+      {
+        src: "images/events/middle-school-workshop-2.jpeg",
+        alt: "A HOSA member hands a student a Ready to Respond brochure at the classroom doorway, under a \"Ready to Respond Workshop\" sign."
+      },
+      {
+        src: "images/events/middle-school-workshop-3.jpeg",
+        alt: "Middle school students raise their hands to answer questions during the workshop in a science classroom."
+      },
+      {
+        src: "images/events/middle-school-workshop-4.jpeg",
+        alt: "A student holds open a Ready to Respond tri-fold brochure next to a laptop showing the Ready to Respond preparedness quiz."
+      },
+      {
+        src: "images/events/middle-school-workshop-5.jpeg",
+        alt: "Students and a HOSA member gather around laptops and brochures, working through emergency preparedness materials together."
+      },
+      {
+        src: "images/events/middle-school-workshop-6.jpeg",
+        alt: "Three middle school students smile while holding up their Ready to Respond emergency preparedness brochures."
+      }
+    ]
+  },
+  {
     id: "poster-making",
     title: "Preparedness Awareness Poster Making",
     date: null,
