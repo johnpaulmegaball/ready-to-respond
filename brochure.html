@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brochure | Ready to Respond</title>
+  <meta name="description" content="An interactive version of our Ready to Respond trifold brochure: unfold the cover, flip the stat cards for sources, and check off your 14-day kit as you build it. Part of the Ready to Respond campaign by HOSA students.">
+  <meta property="og:title" content="Brochure | Ready to Respond">
+  <meta property="og:description" content="Tap the cover to unfold it, flip the stat cards to see sources, and check off your kit as you build it.">
+  <meta property="og:image" content="https://r2rhawaii.org/images/og-banner.png">
+  <meta property="og:url" content="https://r2rhawaii.org/brochure.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Vercel Web Analytics. The script 404s harmlessly until Web
+       Analytics is turned on for this project in the Vercel dashboard
+       (Project -> Analytics -> Enable) -- that one switch has to be
+       flipped by a human with access to the Vercel account, it can't
+       be done from code. See js/tracking.js for the custom-event hook
+       this also powers (quiz clicks, print, share, etc). -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <!-- Brochure-only styles, all scoped under .r2r-brochure so they
+       never leak into (or collide with) the site's global css/style.css
+       (both define things like .brand, .btn, --teal, --coral). Ported
+       from the standalone interactive-brochure draft; behavior is
+       unchanged, only selectors were rewritten to be scoped and
+       keyframe names were prefixed to avoid any future collision. -->
+  <style>
+  .r2r-brochure{color-scheme:light dark;
+  --bg:light-dark(#f2f8fa,#0a1c24);--ink:light-dark(#123d4f,#e6f3f7);--muted:light-dark(#4a6b78,#a9c6d0);
+  --teal:#0a9fbd;--deep:#0c6a8c;--coral:#ff6650;--mist:#e6f5f9;--card:#fff;--line:light-dark(#d4e7ee,#1f3c48);
+  background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+  .r2r-brochure[data-theme=light]{color-scheme:light}.r2r-brochure[data-theme=dark]{color-scheme:dark}
+  .r2r-brochure *{box-sizing:border-box;min-width:0}
+  .r2r-brochure h1,.r2r-brochure h2,.r2r-brochure h3{font-family:Poppins,Montserrat,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+  .r2r-brochure a{color:inherit}
+  .r2r-brochure .top{max-width:1180px;margin:0 auto;padding:28px max(4vw,16px) 8px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
+  .r2r-brochure .top h1{font-size:clamp(28px,4vw,40px);color:var(--deep)}
+  .r2r-brochure[data-theme=dark] .top h1{color:#7fd3e6}
+  @media(prefers-color-scheme:dark){.r2r-brochure:not([data-theme=light]) .top h1{color:#7fd3e6}}
+  .r2r-brochure .top p{margin:6px 0 0;color:var(--muted);max-width:52ch}
+  .r2r-brochure .ctrl{display:flex;gap:10px;flex-wrap:wrap}
+  .r2r-brochure .seg{display:inline-flex;border:2px solid var(--deep);border-radius:999px;overflow:hidden}
+  .r2r-brochure .seg button{all:unset;cursor:pointer;padding:10px 20px;min-height:24px;font-weight:600;color:var(--ink)}
+  .r2r-brochure .seg button[aria-pressed=true]{background:var(--deep);color:#fff}
+  .r2r-brochure .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--coral);color:#fff;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+  .r2r-brochure .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+  .r2r-brochure button:focus-visible,.r2r-brochure a:focus-visible,.r2r-brochure input:focus-visible+span{outline:3px solid var(--coral);outline-offset:3px}
+  .r2r-brochure .stage{max-width:1180px;margin:0 auto;padding:18px max(4vw,16px) 40px}
+  .r2r-brochure .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));perspective:2200px;filter:drop-shadow(0 24px 40px rgba(8,60,80,.18))}
+  .r2r-brochure .panel{position:relative;min-height:700px;padding:34px 28px;display:flex;flex-direction:column;gap:18px;overflow:hidden;color:#123d4f;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .6s}
+  .r2r-brochure .panel+.panel{box-shadow:inset 1px 0 0 rgba(0,0,0,.06)}
+  .r2r-brochure .p-teal{background:var(--teal);color:#fff}.r2r-brochure .p-white{background:#fff}.r2r-brochure .p-mist{background:var(--mist)}
+  .r2r-brochure .stage[data-view=inside] #out,.r2r-brochure .stage:not([data-view=inside]) #in{display:none}
+  /* closed: only the cover shows, centered */
+  .r2r-brochure #out .p0,.r2r-brochure #out .p1{transform-origin:right center}
+  .r2r-brochure .stage[data-view=closed] #out .p0,.r2r-brochure .stage[data-view=closed] #out .p1{transform:rotateY(-95deg);opacity:0;pointer-events:none}
+  .r2r-brochure .stage[data-view=closed] #out .p2{transform:translateX(-100%) rotate(-1.5deg);cursor:pointer}
+  .r2r-brochure #out .p1{transition-delay:.15s}.r2r-brochure #out .p0{transition-delay:.3s}
+  .r2r-brochure .stage[data-view=closed] #out .p0,.r2r-brochure .stage[data-view=closed] #out .p1{transition-delay:0s}
+  .r2r-brochure .hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--coral);color:#fff;font-weight:700;padding:10px 18px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
+  .r2r-brochure .stage[data-view=closed] .hint{opacity:1;animation:r2rBob 1.8s ease-in-out infinite}
+  @keyframes r2rBob{50%{transform:translate(-50%,-6px)}}
+  .r2r-brochure #in .panel{animation:r2rUnfold .8s cubic-bezier(.2,.7,.2,1) both}
+  .r2r-brochure #in .i0{--r:95deg;transform-origin:right center;animation-delay:.12s}
+  .r2r-brochure #in .i1{--r:0deg;animation-name:r2rFadein}
+  .r2r-brochure #in .i2{--r:-95deg;transform-origin:left center;animation-delay:.24s}
+  @keyframes r2rUnfold{from{transform:rotateY(var(--r));opacity:0}}
+  @keyframes r2rFadein{from{opacity:0}}
+  .r2r-brochure .panel.flash{animation:r2rFlash 1.2s ease}
+  @keyframes r2rFlash{30%{box-shadow:inset 0 0 0 5px var(--coral)}}
+  .r2r-brochure .panel h2{font-size:clamp(28px,2.8vw,40px)}
+  .r2r-brochure .panel h3{font-size:22px}
+  .r2r-brochure .panel p{margin:0}
+  .r2r-brochure .c{text-align:center}
+  .r2r-brochure .coral{color:var(--coral)}.r2r-brochure .deep{color:var(--deep)}
+  .r2r-brochure .brand{font-family:Poppins,sans-serif;font-weight:700;font-size:26px;letter-spacing:.01em;text-align:center}
+  .r2r-brochure .pillars{display:grid;gap:10px}
+  .r2r-brochure .pillars button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:24px;border-radius:14px;background:var(--mist);font-weight:600;color:#0c4f68;transition:transform .2s,background .2s}
+  .r2r-brochure .pillars button:hover{background:#d3eef5;transform:translateX(4px)}
+  .r2r-brochure .pillars button::after{content:"→";margin-left:auto;color:var(--coral)}
+  .r2r-brochure .star{width:20px;height:20px;flex:none}
+  .r2r-brochure .links{display:grid;gap:10px}
+  .r2r-brochure .links a{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--deep);text-decoration:none;min-height:44px}
+  .r2r-brochure .links a:hover{text-decoration:underline}
+  .r2r-brochure .ic{width:40px;height:40px;border-radius:50%;background:var(--coral);display:grid;place-items:center;flex:none}
+  /* flip stat */
+  .r2r-brochure .stat{all:unset;cursor:pointer;display:block;perspective:900px;min-height:132px}
+  .r2r-brochure .stat .in{position:relative;display:block;min-height:132px;transition:transform .6s;transform-style:preserve-3d}
+  .r2r-brochure .stat.on .in{transform:rotateY(180deg)}
+  .r2r-brochure .stat .f,.r2r-brochure .stat .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#fff;color:var(--coral);font-size:21px;line-height:1.3}
+  .r2r-brochure .stat .b{transform:rotateY(180deg);background:#0c4f68;color:#fff;font-size:14px;line-height:1.45}
+  .r2r-brochure .stat small{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+  .r2r-brochure .stat .b small{color:#bfe6f0}
+  .r2r-brochure .stat:focus-visible .in{outline:3px solid var(--coral);outline-offset:3px;border-radius:26px}
+  .r2r-brochure .todo{background:#ffe5e0;color:#a12d1c;border-radius:6px;padding:0 6px;font-weight:600}
+  .r2r-brochure .arch{background:#fff;color:#0c7fa0;border-radius:180px 180px 0 0;padding:34px 22px 26px;margin:auto -28px -34px;text-align:center}
+  .r2r-brochure .big{display:flex;justify-content:center;gap:20px;margin:6px 0 10px}
+  .r2r-brochure .big div{font-family:Poppins,sans-serif;font-weight:700;font-size:clamp(34px,3.6vw,48px);line-height:1}
+  .r2r-brochure .big span{display:block;font:600 13px Montserrat,sans-serif;color:var(--muted);margin-top:6px}
+  /* checklist */
+  .r2r-brochure .check{background:#0a9fbd;color:#fff;border-radius:20px;padding:16px 16px 14px}
+  .r2r-brochure .p-white .check{background:var(--mist);color:#0c4f68}
+  .r2r-brochure .check label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer;font-size:15px;line-height:1.35}
+  .r2r-brochure .check input{position:absolute;opacity:0}
+  .r2r-brochure .check .bx{width:22px;height:22px;flex:none;border-radius:7px;border:2px solid currentColor;display:grid;place-items:center;margin-top:-1px;transition:background .2s}
+  .r2r-brochure .check input:checked+.bx{background:var(--coral);border-color:var(--coral)}
+  .r2r-brochure .check input:checked+.bx::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+  .r2r-brochure .check input:checked~.t{opacity:.65;text-decoration:line-through}
+  .r2r-brochure .check input:focus-visible+.bx{outline:3px solid var(--coral);outline-offset:2px}
+  .r2r-brochure .meter{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;font-weight:700}
+  .r2r-brochure .meter i{flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.35);overflow:hidden}
+  .r2r-brochure .p-white .meter i{background:#cde8ef}
+  .r2r-brochure .meter b{display:block;height:100%;width:0;background:var(--coral);transition:width .4s}
+  .r2r-brochure .skills{background:#fff;color:#0c4f68;border-radius:20px;padding:12px 18px;display:grid;gap:4px}
+  .r2r-brochure .skills a,.r2r-brochure .skills div{display:block;padding:8px 0;border-bottom:1px solid #e1eff3;font-size:15px;line-height:1.4;text-decoration:none}
+  .r2r-brochure .skills a:last-child,.r2r-brochure .skills div:last-child{border:0}
+  .r2r-brochure .skills strong{color:var(--deep)}
+  .r2r-brochure .skills a::after{content:" ↗";color:var(--coral);font-weight:700}
+  .r2r-brochure .skills a:hover strong{text-decoration:underline}
+  .r2r-brochure .kicker{font-family:Poppins,sans-serif;font-weight:700;font-size:20px;text-align:center;margin-top:auto}
+  .r2r-brochure .cover{background:linear-gradient(180deg,#e9f7fb 0 46%,var(--teal) 46%);text-align:right;justify-content:flex-start}
+  .r2r-brochure .cover h2{color:var(--deep);text-align:center;font-size:clamp(34px,3.4vw,46px)}
+  .r2r-brochure .cover .tag{color:#fff;font-family:Poppins,sans-serif;font-weight:700;font-size:clamp(26px,2.6vw,34px);margin-top:auto}
+  .r2r-brochure .cover .sub{color:#e9f7fb;font-size:15px}
+  .r2r-brochure .note{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--muted);font-size:13px}
+  .r2r-brochure .nav{display:none}
+  @media(max-width:900px){
+   .r2r-brochure .tri{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;filter:none;padding-bottom:6px}
+   .r2r-brochure .panel{flex:0 0 min(88%,420px);scroll-snap-align:center;border-radius:18px;min-height:640px;animation:none!important}
+   .r2r-brochure .stage[data-view] #out .panel{transform:none;opacity:1;pointer-events:auto;cursor:auto}
+   .r2r-brochure .hint{display:none}
+   .r2r-brochure .nav{display:flex;justify-content:center;gap:12px;margin-top:14px}
+   .r2r-brochure .nav button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:#fff;font-size:20px}
+   .r2r-brochure .arch{margin:auto -28px -34px}
+  }
+  @media(prefers-reduced-motion:reduce){.r2r-brochure *{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+
+  <!-- Shared icon set, referenced throughout via <use href="#icon-name">.
+       Inlined (rather than a linked external file) so icons render
+       with no JS and no extra network request, and work consistently
+       across browsers. -->
+  <svg style="display:none" aria-hidden="true">
+    <defs>
+      <symbol id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 6h18"/>
+        <path d="M3 12h18"/>
+        <path d="M3 18h18"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="images/logo-mark.png" alt="Ready to Respond shield logo">
+        <span class="brand-text">Ready to Respond</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="index.html#pillars">Our Approach</a></li>
+          <li><a href="index.html#problem">The Problem</a></li>
+          <li><a href="index.html#hazards">Hazards</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="kit.html">Build a Kit</a></li>
+          <li><a href="pass-it-on.html">Pass It On</a></li>
+          <li><a href="brochure.html" class="active">Brochure</a></li>
+          <li><a href="index.html#donate">Donate</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="quiz.html" class="btn btn-coral btn-small" data-track="quiz_click" data-track-location="header">Take the Quiz</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">
+          <svg width="22" height="22"><use href="#icon-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BROCHURE -->
+  <div class="r2r-brochure">
+    <header class="top">
+     <div>
+      <h1>Our brochure</h1>
+      <p>Tap the cover to unfold it, flip the stat cards to see sources, and check off your kit as you build it.</p>
+     </div>
+     <div class="ctrl">
+      <div class="seg" role="group" aria-label="Brochure side">
+       <button id="bOut" aria-pressed="true">Outside</button>
+       <button id="bIn" aria-pressed="false">Inside</button>
+      </div>
+      <a class="btn ghost" href="assets/R2R_brochure.pdf" download>Download PDF</a>
+     </div>
+    </header>
+
+    <main class="stage" id="stage" data-view="closed">
+     <!-- OUTSIDE -->
+     <div class="tri" id="out">
+      <section class="panel p-teal p0">
+       <h2 class="c" style="font-size:clamp(26px,2.5vw,34px)">What is emergency preparedness?</h2>
+       <p class="c">Emergency preparedness means taking steps <b>before</b> a disaster so you can stay safe during and after it.</p>
+       <p class="c">Hawaiʻi faces <b>hurricanes, tsunamis, wildfires, floods, and earthquakes</b>. Because we're isolated, a disaster could cut our islands off from shipments of food, fuel, and supplies. <u>Help may take days or weeks to arrive.</u></p>
+       <p class="c"><b>That's why preparing now matters.</b></p>
+       <div class="arch">
+        <p style="font-size:15px">A University of Hawaiʻi–West Oʻahu study of Hawaiʻi households found:</p>
+        <div class="big">
+         <div><span class="count" data-to="56">0</span>%<span>believed they were prepared</span></div>
+         <div class="coral"><span class="count" data-to="12">0</span>%<span>actually had 14 days of water, food &amp; medicine</span></div>
+        </div>
+        <p style="font-family:Poppins,sans-serif;font-weight:700;font-size:21px;line-height:1.2">Believing it and doing it are not the same thing.</p>
+        <p style="font-size:12px;margin-top:8px;color:#4a6b78">Source: UH West Oʻahu household study · <span class="todo">add link</span></p>
+       </div>
+      </section>
+
+      <section class="panel p-white p1">
+       <div class="brand"><span class="coral">READY TO</span> <span class="deep">RESPOND</span></div>
+       <p class="c">We're a student-led HOSA group working to grow emergency preparedness knowledge across our community in Hawaiʻi.</p>
+       <p class="c" style="font-weight:600">Our campaign is built on three pillars:</p>
+       <div class="pillars">
+        <button data-go="i0"><svg class="star" viewBox="0 0 20 20"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z" fill="#ff6650"/></svg>Be 2 Weeks Ready</button>
+        <button data-go="i1"><svg class="star" viewBox="0 0 20 20"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z" fill="#ff6650"/></svg>Know Your Neighbors</button>
+        <button data-go="i2"><svg class="star" viewBox="0 0 20 20"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z" fill="#ff6650"/></svg>Learn Skills</button>
+       </div>
+       <div class="links">
+        <a href="https://www.instagram.com/hosa.readytorespond/"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></span>@hosa.readytorespond</a>
+        <a href="https://r2rhawaii.org"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>r2rhawaii.org</a>
+       </div>
+       <div class="c" style="margin-top:auto">
+        <p class="coral" style="font-family:Poppins,sans-serif;font-weight:700;font-size:22px;margin-bottom:10px">Support us on GoFundMe</p>
+        <a class="btn" id="gfm" href="https://gofund.me/ed0663a31" target="_blank" rel="noopener" data-track="donate_click" data-track-location="brochure">Donate now</a>
+       </div>
+      </section>
+
+      <section class="panel cover p2" id="cover" tabindex="0" aria-label="Brochure cover, press to unfold">
+       <img src="images/logo-mark.png" alt="Ready to Respond shield logo" width="104" style="align-self:center">
+       <div class="brand" style="font-size:20px;line-height:1.1"><span class="coral">READY TO</span><br><span class="deep" style="font-size:30px">RESPOND</span></div>
+       <h2>Emergency Preparedness</h2>
+       <svg viewBox="0 0 200 200" width="190" style="align-self:center;border-radius:50%;border:6px solid #0a9fbd;background:#fff" aria-hidden="true">
+        <rect x="30" y="60" width="50" height="90" rx="10" fill="#cfe9f2"/><rect x="42" y="48" width="26" height="16" rx="4" fill="#0a9fbd"/>
+        <rect x="88" y="40" width="80" height="112" rx="8" fill="#f4f4f4" stroke="#ff6650" stroke-width="4"/><rect x="112" y="32" width="32" height="14" rx="4" fill="#6b7d86"/>
+        <g fill="none" stroke="#0c6a8c" stroke-width="4"><path d="M100 70h12v12h-12zM100 96h12v12h-12zM100 122h12v12h-12z"/><path d="M120 76h36M120 102h36M120 128h28" stroke="#9ab4bd"/><path d="M102 74l4 4 8-10M102 100l4 4 8-10" stroke="#ff6650"/></g>
+        <rect x="44" y="140" width="56" height="26" rx="6" fill="#f2c230"/><circle cx="104" cy="153" r="12" fill="#3b3b3b"/>
+       </svg>
+       <p class="tag">Be prepared before disaster strikes.</p>
+       <p class="sub">A student-led campaign helping Oʻahu families get ready for the next emergency, before it happens.</p>
+       <span class="hint">Tap to open</span>
+      </section>
+     </div>
+
+     <!-- INSIDE -->
+     <div class="tri" id="in">
+      <section class="panel p-mist i0" id="i0">
+       <h2 class="deep c">Be <span class="coral">2 Weeks</span> Ready</h2>
+       <button class="stat"><span class="in"><span class="f">90% of Hawaiʻi's food is imported<small>Tap for source</small></span><span class="b">Hawaiʻi Office of Planning, <i>Increased Food Security and Food Self-Sufficiency Strategy</i> (2012): an estimated 85–90% of food is imported.<small>Tap to flip back</small></span></span></button>
+       <p class="c deep">The Hawaiʻi Emergency Management Agency recommends having at least <b>14 days of supplies</b> at home.</p>
+       <h3 class="c" style="color:var(--teal)">Build your kit</h3>
+       <div class="check" data-list="kit">
+        <label><input type="checkbox"><span class="bx"></span><span class="t">Water: 1 gallon per person, per day</span></label>
+        <label><input type="checkbox"><span class="bx"></span><span class="t">Non-perishable food &amp; can opener</span></label>
+        <label><input type="checkbox"><span class="bx"></span><span class="t">Medications &amp; first aid kit</span></label>
+        <label><input type="checkbox"><span class="bx"></span><span class="t">Flashlight, radio &amp; extra batteries</span></label>
+        <label><input type="checkbox"><span class="bx"></span><span class="t">Cash &amp; important documents</span></label>
+        <label><input type="checkbox"><span class="bx"></span><span class="t">Supplies for keiki, kūpuna &amp; pets</span></label>
+        <div class="meter"><i><b></b></i><span class="n">0 of 6</span></div>
+       </div>
+       <p class="c deep" style="font-size:14px">Start small. Add one or two extra items each time you shop.</p>
+      </section>
+
+      <section class="panel p-white i1" id="i1">
+       <h2 class="c" style="color:var(--teal)">Know Your Neighbors</h2>
+       <button class="stat"><span class="in"><span class="f" style="background:var(--mist)">70–80% of disaster survivors are saved by their neighbors<small>Tap for source</small></span><span class="b">Source: <span class="todo">add citation</span><small>Tap to flip back</small></span></span></button>
+       <p class="c" style="color:var(--teal)">In a disaster, the first people who can help you are often the <b>ones next door</b>.</p>
+       <div class="check" data-list="neighbors">
+        <label><input type="checkbox"><span class="bx"></span><span class="t">Introduce yourself and swap phone numbers</span></label>
+        <label><input type="checkbox"><span class="bx"></span><span class="t">Know who nearby may need extra help, such as kūpuna, people with disabilities, or families with young keiki</span></label>
+        <label><input type="checkbox"><span class="bx"></span><span class="t">Make a plan to check on each other</span></label>
+        <label><input type="checkbox"><span class="bx"></span><span class="t">Share supplies, skills, and information</span></label>
+        <div class="meter"><i><b></b></i><span class="n">0 of 4</span></div>
+       </div>
+       <p class="kicker deep">Strong communities recover faster.</p>
+      </section>
+
+      <section class="panel p-teal i2" id="i2">
+       <h2 class="c" style="font-size:clamp(32px,3.2vw,44px)">Learn Skills</h2>
+       <button class="stat"><span class="in"><span class="f">Bystander CPR can double or triple a chance of survival<small>Tap for source</small></span><span class="b">American Heart Association: immediate CPR can double or triple the chance of surviving cardiac arrest.<small>Tap to flip back</small></span></span></button>
+       <p class="c"><b>Knowing what to do</b> can save a life before help arrives.</p>
+       <div class="skills">
+        <a href="https://cpr.heart.org/en/course-catalog-search"><strong>CPR &amp; First Aid:</strong> take a certified class</a>
+        <a href="https://www.stopthebleed.org/"><strong>Stop the Bleed:</strong> learn to control serious bleeding</a>
+        <div><strong>Make a family plan:</strong> set a meeting spot and an out-of-state contact</div>
+        <a href="https://dod.hawaii.gov/hiema/"><strong>Know your zones:</strong> check if you live in a tsunami evacuation zone</a>
+        <div><strong>Text, don't call:</strong> texts are more likely to get through when networks are busy</div>
+       </div>
+      </section>
+     </div>
+
+     <div class="nav"><button id="prev" aria-label="Previous panel">←</button><button id="next" aria-label="Next panel">→</button></div>
+    </main>
+    <p class="note">Items marked “add link” or “add citation” still need a real source before this goes to print.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <img class="footer-logo" src="images/logo-mark.png" alt="Ready to Respond shield logo">
+      <p class="footer-title">Ready to Respond</p>
+      <p>HOSA Community Awareness</p>
+      <p class="footer-fine">This is a student-led campaign. In an emergency, follow official guidance from HI-EMA and local authorities.</p>
+    </div>
+  </footer>
+
+  <script src="js/tracking.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+  {
+  const st=document.getElementById('stage'),bOut=document.getElementById('bOut'),bIn=document.getElementById('bIn'),cover=document.getElementById('cover');
+  const mobile=()=>matchMedia('(max-width:900px)').matches;
+  function setView(v){
+   st.dataset.view=v;
+   bOut.setAttribute('aria-pressed',v!=='inside');bIn.setAttribute('aria-pressed',v==='inside');
+   cover.setAttribute('aria-label',v==='closed'?'Brochure cover, press to unfold':'Brochure cover');
+  }
+  const openCover=()=>{if(st.dataset.view==='closed'&&!mobile())setView('outside')};
+  cover.addEventListener('click',openCover);
+  cover.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCover()}});
+  bOut.addEventListener('click',()=>setView('outside'));
+  bIn.addEventListener('click',()=>setView('inside'));
+
+  for(const b of document.querySelectorAll('.pillars button'))b.addEventListener('click',()=>{
+   setView('inside');const p=document.getElementById(b.dataset.go);
+   setTimeout(()=>{p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash');
+    if(mobile())p.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})},mobile()?50:700);
+  });
+
+  for(const s of document.querySelectorAll('.stat'))s.addEventListener('click',()=>s.classList.toggle('on'));
+
+  const run=el=>{const to=+el.dataset.to,t0=performance.now();
+   const step=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};
+   if(matchMedia('(prefers-reduced-motion:reduce)').matches)el.textContent=to;else requestAnimationFrame(step)};
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){run(e.target);io.unobserve(e.target)}},{threshold:.6});
+  for(const c of document.querySelectorAll('.count'))io.observe(c);
+  let ranOnOpen=false;
+  new MutationObserver(()=>{if(!ranOnOpen&&st.dataset.view==='outside'){ranOnOpen=true;setTimeout(()=>document.querySelectorAll('.count').forEach(run),700)}}).observe(st,{attributes:true});
+
+  let saved={};try{saved=JSON.parse(localStorage.getItem('r2r-brochure')||'{}')}catch(e){}
+  for(const list of document.querySelectorAll('.check')){
+   const key=list.dataset.list,boxes=[...list.querySelectorAll('input')],bar=list.querySelector('.meter b'),n=list.querySelector('.n');
+   const upd=()=>{const d=boxes.filter(x=>x.checked).length;bar.style.width=(d/boxes.length*100)+'%';
+    n.textContent=d===boxes.length?'All set!':d+' of '+boxes.length;
+    saved[key]=boxes.map(x=>x.checked);try{localStorage.setItem('r2r-brochure',JSON.stringify(saved))}catch(e){}};
+   (saved[key]||[]).forEach((v,i)=>{if(boxes[i])boxes[i].checked=!!v});
+   boxes.forEach(x=>x.addEventListener('change',upd));upd();
+  }
+
+  const cur=()=>document.getElementById(st.dataset.view==='inside'?'in':'out');
+  const move=d=>{const t=cur(),w=t.querySelector('.panel').offsetWidth+12;t.scrollBy({left:d*w,behavior:'smooth'})};
+  document.getElementById('prev').addEventListener('click',()=>move(-1));
+  document.getElementById('next').addEventListener('click',()=>move(1));
+  document.addEventListener('keydown',e=>{if(!mobile()||e.target.closest('input'))return;if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)});
+  }
+  </script>
+</body>
+</html>
