@@ -218,13 +218,13 @@ fieldset { border: none; margin: 0; padding: 0; }
   gap: 10px;
   flex-shrink: 0;
   text-decoration: none;
+  margin-top: 6px;
 }
 
 .brand-mark {
   width: 36px;
   height: auto;
   display: block;
-  margin-top: 5px;
 }
 
 .brand-text {
