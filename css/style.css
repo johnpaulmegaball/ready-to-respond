@@ -207,9 +207,10 @@ fieldset { border: none; margin: 0; padding: 0; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: nowrap;
   gap: 16px;
-  padding-top: 12px;
-  padding-bottom: 12px;
+  max-width: none;
+  padding: 12px 32px;
 }
 
 .brand {
@@ -234,7 +235,7 @@ fieldset { border: none; margin: 0; padding: 0; }
   color: var(--teal-dark);
 }
 
-.main-nav { flex: 1; }
+.main-nav { flex: 1; align-self: flex-end; }
 
 .nav-links {
   display: flex;
