@@ -84,7 +84,8 @@ var OFFICIAL_LINKS = {
 // Only list an organization here once it is a confirmed real partner
 // of the campaign.
 var PARTNERS = [
-  { name: "Longs Drugs", logo: "images/partners/longs-drugs.png" }
+  { name: "Longs Drugs", logo: "images/partners/longs-drugs.png" },
+  { name: "Hawai‘i Community Foundation", logo: "images/partners/hawaii-community-foundation.jpg" }
 ];
 
 // ---- Past events ----
