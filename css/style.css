@@ -1179,6 +1179,43 @@ sup.cite a + a::before { content: ","; color: inherit; margin-right: 1px; }
   color: var(--teal-dark);
 }
 
+.donate-learn-more {
+  max-width: 680px;
+  margin: 28px auto 0;
+  padding: 28px 32px;
+  background: var(--bg-alt);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.donate-learn-more h3 { margin-bottom: 10px; }
+
+.donate-learn-more p {
+  color: var(--ink-soft);
+  margin-bottom: 20px;
+}
+
+.donate-learn-more-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 20px;
+}
+
+.donate-learn-more-link {
+  color: var(--teal-dark);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.donate-learn-more-link:hover { color: var(--teal); }
+
+@media (max-width: 640px) {
+  .donate-learn-more { padding: 24px 20px; }
+  .donate-learn-more-actions { flex-direction: column; gap: 14px; }
+}
+
 /* ---------- 13b. PAST EVENTS ---------- */
 .events-grid {
   display: grid;
